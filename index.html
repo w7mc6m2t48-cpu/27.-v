@@ -12,9 +12,6 @@
   :root{
     --paper:#FBFAF8; --card:#FFFFFF; --ink:#2C2A28; --muted:#8B857E; --line:#E8E3DC;
     --soft:#F4F1EC;
-    --aqua-a:#C9E9EC; --aqua-b:#8DC9D0; --aqua-ink:#2E6E75;
-    --pink-a:#F5E3E2; --pink-b:#D6AFB2; --pink-ink:#8A5A5F;
-    --mono-a:#F2F2EF; --mono-b:#2E2E2C; --mono-ink:#1F1F1D;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -44,26 +41,17 @@
   }
   .label{font-size:12px; color:var(--muted); margin:0 0 8px; letter-spacing:.02em}
 
-  .colors{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 18px}
-  .opt{
-    appearance:none; -webkit-appearance:none; background:#fff; border:1.5px solid var(--line);
-    border-radius:14px; padding:13px 10px 12px; cursor:pointer; text-align:left; color:var(--ink);
-    display:flex; flex-direction:column; gap:9px; transition:border-color .16s, background .16s, box-shadow .16s;
-    font-family:inherit; min-height:74px;
+  .colors{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 18px}
+  .chip{
+    display:flex; flex-direction:column; gap:7px; min-width:0;
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 8px 9px;
   }
-  .opt:focus-visible{outline:2px solid #B9B2A8; outline-offset:2px}
-  .swatch{display:block; width:100%; height:22px; border-radius:7px}
-  .opt[data-v="aqua"] .swatch{background:linear-gradient(135deg,var(--aqua-a),var(--aqua-b))}
-  .opt[data-v="pink"] .swatch{background:linear-gradient(135deg,var(--pink-a),var(--pink-b))}
-  .opt .txt{display:flex; flex-direction:column; gap:2px; min-width:0}
-  .opt .name{font-size:13.5px; font-weight:600; letter-spacing:-.01em; line-height:1.2}
-  .opt .en{font-size:10px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
-  .opt[data-v="mono"]{grid-column:1/-1; flex-direction:row; align-items:center; gap:12px; min-height:0; padding:11px 12px 11px 11px}
-  .opt[data-v="mono"] .swatch{width:88px; height:44px; flex:none; border-radius:9px; background:linear-gradient(135deg,var(--mono-a) 0%,var(--mono-a) 45%,var(--mono-b) 45%,var(--mono-ink) 100%)}
-  .opt[aria-checked="true"]{border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) inset}
-  .opt[aria-checked="true"][data-v="aqua"]{background:#F6FBFC}
-  .opt[aria-checked="true"][data-v="pink"]{background:#FDF8F8}
-  .opt[aria-checked="true"][data-v="mono"]{background:#F6F6F4}
+  .chip .swatch{display:block; width:100%; height:26px; border-radius:6px}
+  .chip[data-v="olive"] .swatch{background:linear-gradient(135deg,#EFE9DB 0%,#C3B596 55%,#55562B 100%)}
+  .chip[data-v="bw"] .swatch{background:linear-gradient(135deg,#F4F3F0 0%,#F4F3F0 45%,#111111 45%,#111111 100%)}
+  .chip[data-v="navy"] .swatch{background:linear-gradient(135deg,#141E3C 0%,#2B3760 55%,#E6C86E 100%)}
+  .chip .name{font-size:11.5px; font-weight:600; letter-spacing:-.01em; line-height:1.2; color:var(--ink)}
+  .chip .en{font-size:9px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
 
   .field{position:relative; margin:0 0 14px}
   input[type="password"], input[type="text"]{
@@ -111,7 +99,6 @@
 
   footer{text-align:center; margin-top:20px; font-size:11px; color:#ADA79E; letter-spacing:.02em; line-height:1.7}
 
-  .loading-title{font-size:15px; font-weight:600; margin:0 0 4px}
   .opening{display:none; text-align:center; padding:8px 0 2px}
   .opening.show{display:block}
   .opening p{font-size:12.5px; color:var(--muted); margin:0; line-height:1.6}
@@ -131,7 +118,7 @@
   <div class="brand">
     <p class="eyebrow">MY 2027</p>
     <h1>2027 비전보드</h1>
-    <p class="sub">열여덟 장의 작은 매거진.<br>비밀번호를 입력하고, 마음에 드는 색을 골라 주세요.</p>
+    <p class="sub">열여덟 장의 작은 매거진.<br>비밀번호를 입력하면 바로 열리고, 화면 위의 버튼으로<br>올리브 · 블랙&amp;화이트 · 네이비 색을 바꿀 수 있어요.</p>
   </div>
 
   <section class="card" id="card">
@@ -140,20 +127,11 @@
       <span>이 브라우저에서는 이미 인증했어요.<br>비밀번호 없이 바로 열 수 있어요.</span>
     </div>
 
-    <p class="label" id="pickLabel">색상 선택</p>
-    <div class="colors" role="radiogroup" aria-labelledby="pickLabel">
-      <button type="button" class="opt" data-v="aqua" role="radio" aria-checked="true">
-        <span class="swatch" aria-hidden="true"></span>
-        <span class="txt"><span class="name">아쿠아스플래시</span><span class="en">Aqua Splash</span></span>
-      </button>
-      <button type="button" class="opt" data-v="pink" role="radio" aria-checked="false">
-        <span class="swatch" aria-hidden="true"></span>
-        <span class="txt"><span class="name">웜핑크</span><span class="en">Warm Pink</span></span>
-      </button>
-      <button type="button" class="opt" data-v="mono" role="radio" aria-checked="false">
-        <span class="swatch" aria-hidden="true"></span>
-        <span class="txt"><span class="name">블랙&amp;화이트</span><span class="en">Black &amp; White</span></span>
-      </button>
+    <p class="label" id="pickLabel">한 파일, 세 가지 색</p>
+    <div class="colors" role="img" aria-labelledby="pickLabel">
+      <span class="chip" data-v="olive"><i class="swatch" aria-hidden="true"></i><span class="name">올리브</span><span class="en">Olive</span></span>
+      <span class="chip" data-v="bw"><i class="swatch" aria-hidden="true"></i><span class="name">블랙&amp;화이트</span><span class="en">Black &amp; White</span></span>
+      <span class="chip" data-v="navy"><i class="swatch" aria-hidden="true"></i><span class="name">네이비</span><span class="en">Navy</span></span>
     </div>
 
     <div class="field" id="pinRow">
@@ -179,44 +157,25 @@
 (function(){
   'use strict';
 
-  /* Encrypted payloads live beside this page. Each .enc file = 12-byte IV || AES-256-GCM ciphertext.
-     Key = PBKDF2-HMAC-SHA256(pin, salt, iter). Plaintext is the untouched original HTML. */
+  /* Encrypted payload lives beside this page. The .enc file = 12-byte IV || AES-256-GCM ciphertext.
+     Key = PBKDF2-HMAC-SHA256(pin, salt, iter). Plaintext is the untouched standalone HTML. */
   const META = {
     iter: 310000,
-    salt: "VEquEGQFm8vuC35YuiAsJg==",
-    files: {
-      aqua: { iv: "EFuvGGswm8lJTkyL", bytes: 11306448, plain_bytes: 11306420,
-              sha256: "d65b280ec547a1133b351bb912edd0207b2d5122eb1529fe55c52e908848000a",
-              url: "assets/aqua.enc" },
-      pink: { iv: "qG5/OE3ARXYbKChZ", bytes: 11306449, plain_bytes: 11306421,
-              sha256: "e22ee07e20f9e122b22f3f94ec95a44c43e3cde39249f3029d34a4da97e94869",
-              url: "assets/pink.enc" },
-      mono: { iv: "9Lo6ilNNs7O5JLYi", bytes: 11306446, plain_bytes: 11306418,
-              sha256: "980111cc4d4eeb9fc366a080685e8752019dc86b9d0699051230dd51e56a16df",
-              url: "assets/mono.enc" }
-    }
+    salt: "g0HhuaMGl1RhKvs5dYUi3w==",
+    file: { iv: "dhZ1G35r+wtCWOhz", bytes: 11310068, plain_bytes: 11310040,
+            sha256: "5477c6d658fd93c999cfe5c32654c5b399970d2ff42d73fa8bdf2e5f2375ee93",
+            url: "assets/visionboard.enc" }
   };
-  const LABEL = { aqua: "아쿠아스플래시", pink: "웜핑크", mono: "블랙&화이트" };
-  const SS_KEY = "vb27.k", SS_VER = "vb27.v";
+  const SS_KEY = "vb27.k", SS_VER = "vb27.v", SS_VAL = "board";
 
   const $ = id => document.getElementById(id);
-  const opts = [...document.querySelectorAll(".opt")];
   const pin = $("pin"), go = $("go"), goText = $("goText"), msg = $("msg");
   const opening = $("opening"), openingText = $("openingText"), relock = $("relock"), authed = $("authed"), pinRow = $("pinRow");
-  let ver = "aqua";
   let busy = false;
 
   function b64ToBytes(s){ const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function bytesToB64(u){ let s = ""; const CH = 0x8000; for (let i = 0; i < u.length; i += CH) s += String.fromCharCode.apply(null, u.subarray(i, i + CH)); return btoa(s); }
   function hex(buf){ return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join(""); }
-
-  function setVer(v, focus){
-    if (!META.files[v]) v = "aqua";
-    ver = v;
-    opts.forEach(o => o.setAttribute("aria-checked", String(o.dataset.v === v)));
-    try { sessionStorage.setItem(SS_VER, v); } catch (e) {}
-  }
-  opts.forEach(o => o.addEventListener("click", () => setVer(o.dataset.v)));
 
   function say(text, kind){
     msg.textContent = text || "";
@@ -228,7 +187,6 @@
     go.disabled = on; pin.disabled = on;
     go.classList.toggle("busy", on);
     goText.textContent = label || (session.key ? "바로 열기" : "열기");
-    opts.forEach(o => o.disabled = on);
   }
 
   const session = { key: null };
@@ -240,8 +198,6 @@
         const raw = b64ToBytes(k);
         if (raw.length === 32) {
           session.key = await crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, true, ["decrypt"]);
-          const v = sessionStorage.getItem(SS_VER);
-          if (v && META.files[v]) ver = v;
         }
       }
     } catch (e) { session.key = null; }
@@ -262,20 +218,19 @@
     );
   }
 
-  async function decryptWith(key, v){
-    const info = META.files[v];
-    const res = await fetch(info.url, { cache: "force-cache" });
+  async function decryptWith(key){
+    const res = await fetch(META.file.url, { cache: "force-cache" });
     if (!res.ok) throw new Error("fetch " + res.status);
     const buf = new Uint8Array(await res.arrayBuffer());
     if (buf.length < 12 + 16) throw new Error("payload too small");
     const iv = buf.slice(0, 12), ct = buf.slice(12);
     const ptBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
     const pt = new Uint8Array(ptBuf);
-    if (hex(await crypto.subtle.digest("SHA-256", pt)) !== info.sha256) throw new Error("integrity");
+    if (hex(await crypto.subtle.digest("SHA-256", pt)) !== META.file.sha256) throw new Error("integrity");
     return new TextDecoder("utf-8").decode(pt);
   }
 
-  async function openVersion(v){
+  async function openBoard(){
     if (busy) return;
     if (!window.crypto || !crypto.subtle) { say("이 브라우저에서는 열 수 없어요. 최신 사파리나 크롬으로 열어 주세요.", "shake"); return; }
     if (!window.isSecureContext) { say("보안 연결(https)에서 열어 주세요.", "shake"); return; }
@@ -297,12 +252,12 @@
       }
 
       openingText.textContent = "페이지를 준비하는 중…";
-      const html = await decryptWith(key, v);
+      const html = await decryptWith(key);
 
       // success: remember the derived key for this browser session only
       try {
         sessionStorage.setItem(SS_KEY, bytesToB64(new Uint8Array(await crypto.subtle.exportKey("raw", key))));
-        sessionStorage.setItem(SS_VER, v);
+        sessionStorage.setItem(SS_VER, SS_VAL);
       } catch (e) {}
       session.key = key;
 
@@ -326,8 +281,8 @@
     }
   }
 
-  go.addEventListener("click", () => openVersion(ver));
-  pin.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); openVersion(ver); } });
+  go.addEventListener("click", openBoard);
+  pin.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); openBoard(); } });
   relock.addEventListener("click", () => {
     try { sessionStorage.removeItem(SS_KEY); } catch (e) {}
     session.key = null;
@@ -336,10 +291,6 @@
     reflectSession();
   });
 
-  const h = (location.hash || "").replace("#", "").toLowerCase();
-  if (META.files[h]) ver = h;
-  else { try { const v = sessionStorage.getItem(SS_VER); if (v && META.files[v]) ver = v; } catch (e) {} }
-  setVer(ver);
   restoreSession().then(() => {
     reflectSession();
     if (!session.key) pin.focus();
