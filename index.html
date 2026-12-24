@@ -14,6 +14,7 @@
     --soft:#F4F1EC;
     --aqua-a:#C9E9EC; --aqua-b:#8DC9D0; --aqua-ink:#2E6E75;
     --pink-a:#F5E3E2; --pink-b:#D6AFB2; --pink-ink:#8A5A5F;
+    --mono-a:#F2F2EF; --mono-b:#2E2E2C; --mono-ink:#1F1F1D;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -54,11 +55,15 @@
   .swatch{display:block; width:100%; height:22px; border-radius:7px}
   .opt[data-v="aqua"] .swatch{background:linear-gradient(135deg,var(--aqua-a),var(--aqua-b))}
   .opt[data-v="pink"] .swatch{background:linear-gradient(135deg,var(--pink-a),var(--pink-b))}
+  .opt .txt{display:flex; flex-direction:column; gap:2px; min-width:0}
   .opt .name{font-size:13.5px; font-weight:600; letter-spacing:-.01em; line-height:1.2}
-  .opt .en{font-size:10px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; margin-top:2px}
+  .opt .en{font-size:10px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
+  .opt[data-v="mono"]{grid-column:1/-1; flex-direction:row; align-items:center; gap:12px; min-height:0; padding:11px 12px 11px 11px}
+  .opt[data-v="mono"] .swatch{width:88px; height:44px; flex:none; border-radius:9px; background:linear-gradient(135deg,var(--mono-a) 0%,var(--mono-a) 45%,var(--mono-b) 45%,var(--mono-ink) 100%)}
   .opt[aria-checked="true"]{border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) inset}
   .opt[aria-checked="true"][data-v="aqua"]{background:#F6FBFC}
   .opt[aria-checked="true"][data-v="pink"]{background:#FDF8F8}
+  .opt[aria-checked="true"][data-v="mono"]{background:#F6F6F4}
 
   .field{position:relative; margin:0 0 14px}
   input[type="password"], input[type="text"]{
@@ -139,11 +144,15 @@
     <div class="colors" role="radiogroup" aria-labelledby="pickLabel">
       <button type="button" class="opt" data-v="aqua" role="radio" aria-checked="true">
         <span class="swatch" aria-hidden="true"></span>
-        <span><span class="name">아쿠아스플래시</span><br><span class="en">Aqua Splash</span></span>
+        <span class="txt"><span class="name">아쿠아스플래시</span><span class="en">Aqua Splash</span></span>
       </button>
       <button type="button" class="opt" data-v="pink" role="radio" aria-checked="false">
         <span class="swatch" aria-hidden="true"></span>
-        <span><span class="name">웜핑크</span><br><span class="en">Warm Pink</span></span>
+        <span class="txt"><span class="name">웜핑크</span><span class="en">Warm Pink</span></span>
+      </button>
+      <button type="button" class="opt" data-v="mono" role="radio" aria-checked="false">
+        <span class="swatch" aria-hidden="true"></span>
+        <span class="txt"><span class="name">블랙&amp;화이트</span><span class="en">Black &amp; White</span></span>
       </button>
     </div>
 
@@ -181,10 +190,13 @@
               url: "assets/aqua.enc" },
       pink: { iv: "qG5/OE3ARXYbKChZ", bytes: 11306449, plain_bytes: 11306421,
               sha256: "e22ee07e20f9e122b22f3f94ec95a44c43e3cde39249f3029d34a4da97e94869",
-              url: "assets/pink.enc" }
+              url: "assets/pink.enc" },
+      mono: { iv: "WsR3wD+gYRyA5nGY", bytes: 11306447, plain_bytes: 11306419,
+              sha256: "c39a6bc06ba9a11c07e77ab9d358be3ef558d22ea62e8c0e110419a332a63751",
+              url: "assets/mono.enc" }
     }
   };
-  const LABEL = { aqua: "아쿠아스플래시", pink: "웜핑크" };
+  const LABEL = { aqua: "아쿠아스플래시", pink: "웜핑크", mono: "블랙&화이트" };
   const SS_KEY = "vb27.k", SS_VER = "vb27.v";
 
   const $ = id => document.getElementById(id);

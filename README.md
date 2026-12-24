@@ -4,4 +4,4 @@
 열람 링크와 접속 비밀번호는 구매자 안내(사용가이드_README.txt)를 참고해 주세요.
 
 - `index.html` — 접속 잠금 화면 (WebCrypto PBKDF2 + AES-256-GCM 복호화)
-- `assets/aqua.enc`, `assets/pink.enc` — 암호화된 아쿠아스플래시 / 웜핑크 원본 페이지
+- `assets/aqua.enc`, `assets/pink.enc`, `assets/mono.enc` — 암호화된 아쿠아스플래시 / 웜핑크 / 블랙&화이트 페이지
